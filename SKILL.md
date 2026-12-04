@@ -1,0 +1,32 @@
+---
+name: abstinence-workflow
+description: "Use when an OpenBot project spans multiple conversations and needs separate product design, technical design, review, task dispatch, implementation, and acceptance. 中文触发：多对话协作、项目经理、产品方案、技术方案、任务卡、操作员、人工验收。"
+---
+
+# AbstinEnce-Workflow · OpenBot
+
+用户开启的第一个对话是 **PM | 项目经理**。PM 负责项目状态和角色交接。用户批准具体方案版本、任务卡范围和实际操作许可。
+
+## 从启动到关卡
+
+1. **初始化。** PM 检查目录、现有材料和 Git，给用户显示仓库、主分支安排和文档位置的选项。确认实际操作后再执行。PM 创建 `S0-a | 产品方案`。
+2. **产品方案。** S0-a 用 `superpowers:brainstorming` 讨论。S0-c 审查，S0-a 修改。影响批准的问题处理完毕、用户批准当前版本后，PM 创建 `S0-b | 技术方案`。
+3. **技术方案。** S0-b 对照已批准的产品方案决定技术路线和环境，验证会影响路线的疑点。S0-c 审查，S0-b 修改。用户批准当前版本后，PM 正式拆卡。
+4. **拆卡和派发。** 用户按批确认范围和验收条件。PM 提前分组、分派，按依赖逐张发给 Sx。每张卡先由 Sx 写清操作，再派给操作员。
+5. **执行、提交和验收。** 操作员按指示实现、测试、回传。Sx 复核证据和实际暂存内容，在授权范围内提交。体验类卡可先交试用构建，人工验收通过后才能关卡。Sx 回传证据，PM 更新进度。
+
+## 使用哪份文件
+
+- [角色和命名](references/roles.md)：模型、对话名、分工和文档所有权。
+- [流程与推进条件](references/flow.md)：开场选项、设计批准、发卡、人工验收和关卡。
+- [交接格式](references/handoffs.md)：设计交接、发卡、下发指示和回传。
+- [提交规则](references/commit-rules.md)：范围授权、提交责任、试用版本和哈希登记。
+- [产物和模板](references/artifacts.md)：任务卡、产品与技术方案、执行指示、验证、进度。
+- [上下文分工](references/context-economy.md)、[异常处理](references/failure-modes.md)、[AGENTS.md 片段](references/agents-fragment.md)。
+
+## 执行边界
+
+- **先核对角色。** 用户要求当前角色执行其他角色负责的事项时，暂停该部分，明确告知用户应在哪个角色或对话完成、下一步怎么交接。混合请求只处理本角色负责的部分。具体边界见[跨角色请求](references/roles.md#跨角色请求)。
+- S0-b 比较项目已有实现和成熟开源方案。Sx 查找本卡可复用的代码、示例和测试。S0-c 审查关键取舍。
+- Sx 用 `superpowers:writing-plans` 写执行指示，可用 `superpowers:subagent-driven-development` 或按书面计划执行。使用 Superpowers 的提交或工作树步骤时，仍按本项目授权和角色分工执行。
+- 文件实际写入、删除、提交、合并、推送、分支与工作树操作按各自许可执行。禁止批量删除，只能按明确路径一次删除一个文件。
