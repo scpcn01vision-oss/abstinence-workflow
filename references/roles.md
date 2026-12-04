@@ -7,9 +7,15 @@
 | `S0-b \| 技术方案` | 设计师，负责技术设计 | GPT-6.2 Astra · 高 |
 | `S0-c \| 方案审查` | 设计阶段的独立审查者，一个对话审两份方案 | GPT-6.2 Astra · 高 |
 | `S1 \| 文件导入`、`S2 \| PDF 导出` | 实现规划师，统称 Sx | GPT-6.2 Sol · 中 |
-| `S1-01 \| 操作员`、`S2-a-01 \| 操作员` | 操作员 | DeepSeek-v4.1-Flash Max |
+| `S1-01 \| 操作员`、`S2-a-01 \| 操作员` | 操作员 | DeepSeek V4.1 Flash · Max |
 
-用户开启第一个 PM 对话。PM 创建并分派 S0 和 Sx 对话。操作员对话用上游 Sx 的完整编号加两位序号。S1 下按 `S1-01`、`S1-02` 递增，S2-a 下按 `S2-a-01`、`S2-a-02` 递增，各上游独立计数。
+用户开启第一个 PM 对话。PM 首次启用本项目的 S0-a、S0-b、S0-c 或某个 Sx 时，用 `openbot.create_agent` 按表中名称、职责和模型创建持久助理，在 `initialMessage` 中写入本次交接材料和首项任务。创建成功后，告诉用户可以打开哪个助理继续对话。当前无法创建时，PM 给出助理名称、模型和可复制的首条消息，请用户手动创建后继续。禁止用子代理承接 S0 或 Sx。
+
+同一角色的后续交接用 `openbot.send_message` 发给原助理的 ID。需要确认收件人时，用 `openbot.list_agents` 核对本项目的助理。`start_new_chat` 只在当前助理内开启新聊天。
+
+操作员对话用上游 Sx 的完整编号加两位序号。S1 下按 `S1-01`、`S1-02` 递增，S2-a 下按 `S2-a-01`、`S2-a-02` 递增，各上游独立计数。
+
+首次启用某个编号的操作员时，Sx 先用 `openbot.list_models` 核对 DeepSeek V4.1 Flash 的提供方、模型 ID 和支持的推理强度，再用 `openbot.create_agent` 创建独立助理。显式传入查到的 `provider` 和 `model`，将 `reasoningEffort` 设为 `max`，在 `initialMessage` 中交付[执行指示](handoffs.md#sx--操作员-执行指示)。指定模型或档位不可用时，Sx 告知用户并暂停该次派工。禁止用子代理代替编号操作员。
 
 ## 各自负责什么
 
