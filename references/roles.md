@@ -17,6 +17,8 @@
 
 首次启用某个编号的操作员时，Sx 先用 `openbot.list_models` 核对 DeepSeek V4.1 Flash 的提供方、模型 ID 和支持的推理强度，再用 `openbot.create_agent` 创建独立助理。显式传入查到的 `provider` 和 `model`，将 `reasoningEffort` 设为 `max`，在 `initialMessage` 中交付[执行指示](handoffs.md#sx--操作员-执行指示)。指定模型或档位不可用时，Sx 告知用户并暂停该次派工。禁止用子代理代替编号操作员。
 
+创建后，Sx 用新操作员的 `agentId` 调用 `openbot.read_agent`，核对实际配置的 `provider`、`model` 和 `reasoningEffort`。与派工要求不符时，向用户说明具体差异，暂停向该操作员继续派工。
+
 ## 各自负责什么
 
 - **用户**：批准产品方案和技术方案的具体版本，按批确认任务卡范围和验收条件，批准实际操作。体验验收由用户操作或由用户指定的人操作。
