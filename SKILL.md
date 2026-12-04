@@ -9,7 +9,7 @@ description: "Use when an OpenBot project spans multiple conversations and needs
 
 ## 从启动到关卡
 
-1. **初始化。** PM 检查目录、现有材料和 Git，给用户显示仓库、主分支安排和文档位置的选项。确认实际操作后再执行。PM 用 `openbot.create_agent` 创建 `S0-a | 产品方案`，把项目交接写入首条消息。
+1. **初始化。** PM 检查目录、现有材料和 Git，给用户显示仓库、主分支安排和项目文档目录的选项。确认实际操作后再执行。PM 用 `openbot.create_agent` 创建 `S0-a | 产品方案`，把项目交接写入首条消息。
 2. **产品方案。** S0-a 用 `superpowers:brainstorming` 讨论。S0-c 审查，S0-a 修改。影响批准的问题处理完毕、用户批准当前版本后，PM 创建 `S0-b | 技术方案`。
 3. **技术方案。** S0-b 对照已批准的产品方案决定技术路线和环境，验证会影响路线的疑点。S0-c 审查，S0-b 修改。用户批准当前版本后，PM 正式拆卡。
 4. **拆卡和派发。** 用户按批确认范围和验收条件。PM 提前分组、分派，按依赖逐张发给 Sx。每张卡先由 Sx 写清操作，再交给独立的 OpenBot 编号操作员助理。
