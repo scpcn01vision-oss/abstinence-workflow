@@ -4,8 +4,8 @@
 - 维护者：PM
 - 项目目录、仓库与主分支：<路径和名称>
 - 项目文档目录：<初始化确认的完整路径，本文件保存为该目录下的 `项目进度.md`>
-- 测试员默认配置：<初始化核对的 provider、model、reasoningEffort>
-- 操作员默认配置：<初始化核对的 provider、model、reasoningEffort>
+- 测试员基准默认配置：<初始化按模型开关或内置表核对的 provider、model、reasoningEffort；新建前仍优先读最新开关配置并弹窗确认>
+- 操作员基准默认配置：<初始化按模型开关或内置表核对的 provider、model、reasoningEffort；新建前仍优先读最新开关配置并弹窗确认>
 - 当前 Git 基线：<完整哈希，尚无首次提交时如实记录>
 - 当前阶段与下一步：<实际状态、所缺条件>
 
